@@ -16,8 +16,8 @@
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
-  <DonateText/>
-  <DonateLink/>
+  <DonateText>Buy me a coffee</DonateText>
+  <DonateLink>https://buymeacoffee.com/fripix</DonateLink>
   <Requires>A running FreshRSS instance is required.</Requires>
 
   <!-- Web interface -->
