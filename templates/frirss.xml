@@ -42,6 +42,30 @@
           Required="true"
           Mask="false">/mnt/user/appdata/frirss</Config>
 
+  <!-- Host identity. The entrypoint adopts /app/data with these, then drops
+       privileges. Unraid's convention is 99:100 (nobody:users); without them
+       the image falls back to 1000:1000 and appdata ends up owned by a UID
+       that does not exist on the host. -->
+  <Config Name="PUID"
+          Target="PUID"
+          Default="99"
+          Mode=""
+          Description="User ID the FriRSS process runs as. Unraid uses 99 (nobody)."
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Mask="false">99</Config>
+
+  <Config Name="PGID"
+          Target="PGID"
+          Default="100"
+          Mode=""
+          Description="Group ID the FriRSS process runs as. Unraid uses 100 (users)."
+          Type="Variable"
+          Display="advanced"
+          Required="false"
+          Mask="false">100</Config>
+
   <!-- Standard environment -->
   <Config Name="NODE_ENV"
           Target="NODE_ENV"
@@ -65,13 +89,13 @@
 
   <Config Name="Timezone"
           Target="TZ"
-          Default="Europe/Zurich"
+          Default=""
           Mode=""
-          Description="Container timezone, for example Europe/Zurich."
+          Description="Container timezone, for example Europe/Zurich or America/New_York. Leave empty to use UTC."
           Type="Variable"
           Display="always"
           Required="false"
-          Mask="false">Europe/Zurich</Config>
+          Mask="false"></Config>
 
   <!-- Optional / advanced settings -->
   <Config Name="Base URL"
